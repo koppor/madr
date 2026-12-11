@@ -1,6 +1,3 @@
----
-nav_order: 3
----
 # Tooling
 
 This page lists tooling for MADR.

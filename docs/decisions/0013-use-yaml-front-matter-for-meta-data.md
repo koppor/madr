@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 13
----
 # Use YAML front matter for metadata
 
 ## Context and Problem Statement

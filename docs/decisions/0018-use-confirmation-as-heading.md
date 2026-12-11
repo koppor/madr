@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 18
----
 # Use "Confirmation" as Heading
 
 ## Context and Problem Statement

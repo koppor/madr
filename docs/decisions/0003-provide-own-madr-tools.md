@@ -1,6 +1,4 @@
 ---
-parent: Decisions
-nav_order: 3
 status: on hold
 ---
 # Write Own MADR Tooling

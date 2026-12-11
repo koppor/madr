@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 9
----
 # Support Links To Other ADRs Inside an ADR
 
 ## Context and Problem Statement

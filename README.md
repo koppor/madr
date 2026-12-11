@@ -21,12 +21,10 @@ Longer explanation: Head to <https://adr.github.io/madr/#applying-madr-to-your-p
 * Issues can be reported at <https://github.com/adr/madr/issues>.
 * Suggestions can be contributed via pull requests. MADR offers pre-configured VS Code web environment at [Gitpod](https://gitpod.io/#https://github.com/adr/madr).
 * MADR uses [markdownlint](https://github.com/DavidAnson/markdownlint) as Linter for Markdown files. Use [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint) for checking for linting issues in VS Code.
-* `template/adr-template.md` is mirrored to `docs/decisions/adr-template`.
-  However, following YAML front matter is added to make it handled properly by the [Just the Docs Jekyll Template](https://just-the-docs.github.io/just-the-docs/). <!-- markdownlint-disable-next-line MD031 -->
+* `template/adr-template.md` is mirrored to `docs/decisions/adr-template.md`.
+  However, following YAML front matter is added to give the page its title in the navigation of the homepage. <!-- markdownlint-disable-next-line MD031 -->
   ```markdown
   ---
-  parent: Decisions
-  nav_order: 100
   title: ADR Template
   ---
   ```
@@ -56,36 +54,24 @@ To cite MADR in your scientific work, use following citation:
 }
 ```
 
-## How to start Jekyll locally
+## How to render the homepage locally
 
-For rendering the `docs` directory, Jekyll is needed.
-
-For local development, follow the [Jekyll installation instructions](https://jekyllrb.com/docs/installation/).
-Installing the latest version of ruby followed by `gem install bundler` should be enough.
-
-Afterwards, run
+The homepage in `docs/` is built with [MkDocs](https://www.mkdocs.org/) and the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme.
+The navigation is in [`mkdocs.yml`](mkdocs.yml): a new decision record has to be added there.
 
 ```terminal
-bundle install
-jekyll serve --livereload
+pip install -r requirements.txt
+mkdocs serve
 ```
 
-and go to <http://localhost:4000/madr/> in your browser.
+and go to <http://localhost:8000/madr/> in your browser.
 
-On Windows, using a dockerized environment is recommended:
+`mkdocs build --strict` builds the site to `site/` as the [GitHub workflow](.github/workflows/pages.yaml) and Netlify ([`netlify.toml`](netlify.toml)) do.
 
-```terminal
-docker run -p 4000:4000 --rm -v "C:\git-repositories\adr.github.io\madr\docs":/site bretfisher/jekyll-serve
-```
+## Updating Material for MkDocs
 
-In case you get errors regarding `Gemfile.lock`, just delete `Gemfile.lock` and rerun.
-
-## Updating just-the-docs
-
-* Adapt `docs/Gemfile` to use newer just-the-docs version. Thereby check <https://github.com/just-the-docs/just-the-docs-template/blob/main/Gemfile> for versions.
-* Delete `docs/Gemfile.lock`. Start `bundle install`.
-* Check <https://github.com/just-the-docs/just-the-docs/blob/main/CHANGELOG.md>.
-* Check <https://just-the-docs.com/migration/>.
+* Adapt the version in `requirements.txt`.
+* Check <https://squidfunk.github.io/mkdocs-material/changelog/>.
 
 ## Releasing a new version
 

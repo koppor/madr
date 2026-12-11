@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 2
----
 # Do Not Use Numbers in Headings
 
 ## Context and Problem Statement

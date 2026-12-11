@@ -1,0 +1,8 @@
+# Preview of the homepage for each pull request (see CONTRIBUTING.md).
+[build]
+  command = "pip install -r requirements.txt && mkdocs build --strict"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.13"
+  NO_MKDOCS_2_WARNING = "1"

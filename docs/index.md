@@ -1,5 +1,4 @@
 ---
-nav_order: 1
 title: About MADR
 ---
 <!-- markdownlint-disable MD025 -->
@@ -173,7 +172,7 @@ Note that alternatives to categorization via subfolders are discussed at [ADR-00
 The current development version renders as follows:
 
 ```markdown
-{% include_relative decisions/adr-template.md %}
+--8<-- "template/adr-template.md"
 ```
 
 ## Older versions

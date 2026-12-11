@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 12
----
 # Use Curly Braces to Denote Placeholders
 
 ## Context and Problem Statement

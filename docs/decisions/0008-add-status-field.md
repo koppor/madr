@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 8
----
 # Add Status Field
 
 ## Context and Problem Statement
