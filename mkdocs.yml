@@ -32,6 +32,8 @@ extra:
     - icon: fontawesome/solid/house
       link: https://adr.github.io/
       name: ADR GitHub Organization
+extra_css:
+  - stylesheets/extra.css
 extra_javascript:
   - javascripts/header-home-link.js
 markdown_extensions:
