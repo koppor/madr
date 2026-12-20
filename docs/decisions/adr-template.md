@@ -1,7 +1,4 @@
 ---
-# Configuration for the Jekyll template "Just the Docs"
-parent: Decisions
-nav_order: 100
 title: ADR Template
 
 # These are optional elements. Feel free to remove any of them.

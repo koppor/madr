@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 1
----
 # Dual License the Work
 
 ## Context and Problem Statement

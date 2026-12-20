@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 17
----
 # Use Same Format for Outcomes and Options
 
 ## Context and Problem Statement

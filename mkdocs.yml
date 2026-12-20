@@ -1,0 +1,82 @@
+site_name: MADR
+site_description: Markdown Architectural Decision Records
+site_url: https://adr.github.io/madr/
+repo_url: https://github.com/adr/madr
+edit_uri: edit/develop/docs/
+theme:
+  name: material
+  # No font service: Material falls back to the sans-serif system font.
+  font: false
+  features:
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - toc.follow
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+extra:
+  # Version selector: the versions are published with mike (see .github/workflows/pages.yaml).
+  version:
+    provider: mike
+  # Material shows the status of a page (front matter "status") as an icon next to its navigation entry.
+  status:
+    on hold: On hold
+  social:
+    - icon: fontawesome/solid/house
+      link: https://adr.github.io/
+      name: ADR GitHub Organization
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/header-home-link.js
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      # The homepage shows template/adr-template.md, which lies outside docs/.
+      base_path: ["."]
+      check_paths: true
+validation:
+  anchors: warn
+  # A new decision record has to be added to the navigation below, else the strict build fails.
+  omitted_files: warn
+nav:
+  - About MADR: index.md
+  - examples.md
+  - tooling.md
+  - changelog.md
+  - Decisions:
+      - decisions/index.md
+      - decisions/0000-use-markdown-architectural-decision-records.md
+      - decisions/0001-use-CC0-or-MIT-as-license.md
+      - decisions/0002-do-not-use-numbers-in-headings.md
+      - decisions/0003-provide-own-madr-tools.md
+      - decisions/0004-write-own-toc-tool.md
+      - decisions/0005-use-dashes-in-filenames.md
+      - decisions/0006-use-names-as-identifier.md
+      - decisions/0007-do-not-emphasize-line-headings.md
+      - decisions/0008-add-status-field.md
+      - decisions/0009-support-links-between-adrs-inside-an-adrs.md
+      - decisions/0010-support-categories.md
+      - decisions/0011-use-asterisk-as-list-marker.md
+      - decisions/0012-use-curly-braces-to-denote-placeholder.md
+      - decisions/0013-use-yaml-front-matter-for-meta-data.md
+      - decisions/0014-allow-neutral-arguments.md
+      - decisions/0015-include-consulting-informed-of-raci.md
+      - decisions/0016-outcome-before-detailed-pros-cons.md
+      - decisions/0017-use-same-format-for-outcomes-and-options.md
+      - decisions/0018-use-confirmation-as-heading.md
+      - decisions/adr-template.md

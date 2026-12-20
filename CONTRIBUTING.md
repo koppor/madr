@@ -2,13 +2,16 @@
 
 ## Homepage
 
-Homepage: Contribute to `gh-pages` branch (using a pull request).
-The `docs/` folder of the `gh-pages` branch is the base of the content of <https://adr.github.io/madr/>.
+Homepage: Contribute to `develop` branch (using a pull request).
+The `docs/` folder of `develop` is the version "develop" of <https://adr.github.io/madr/>, the `docs/` folder of `release/v{x}` the version "{x}.x".
+A fix for a released version goes to its `release/v{x}` branch.
+
+The branch `gh-pages` holds the generated homepage of all versions.
+It is written by the GitHub workflow only: never edit it by hand and do not open pull requests against it.
 
 ## Template: Next version
 
 Template: Contribute to `develop` branch (using a pull request).
-The subdirectory `docs/` will be the new homepage after a release.
 The current state is rendered at <https://develop--madr-develop.netlify.app/>.
 
 As soon as a pull request is made, [netlify](https://www.netlify.com/) kicks off a build.

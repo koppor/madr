@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 4
----
 # Write Own TOC Tool
 
 ## Context and Problem Statement

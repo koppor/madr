@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 11
----
 # Use Asterisk as List Marker
 
 ## Context and Problem Statement
