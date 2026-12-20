@@ -128,7 +128,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 
-- Version of MADR into [ADR-0000](template/0000-use-markdown-architectural-decision-records.md) of the template. Fixes [#5](https://github.com/adr/madr/issues/5)
+- Version of MADR into [ADR-0000](https://github.com/adr/madr/blob/3.0.0/template/0000-use-markdown-architectural-decision-records.md) of the template. Fixes [#5](https://github.com/adr/madr/issues/5)
 - `README.md`: Added wints on the filenames.
 - More ADRs on MADR
 - Added `LICENSE` file
@@ -182,7 +182,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Use [adr-log](https://adr.github.io/adr-log/) to generate links to the ADRs in `docs/adr/index.md`.
 - `template.md` is not part of the log, but a separate text block in `docs/adr/index.md`.
 - Link to new homepage of MADR: <https://adr.github.io/madr/>.
-- Refined justification of [ADR-0000](docs/adr/0000-use-markdown-architectural-decision-records.md).
+- Refined justification of [ADR-0000](https://github.com/adr/madr/blob/2.1.2/docs/adr/0000-use-markdown-architectural-decision-records.md).
 - Refined `README.md`.
 
 ### Fixed
