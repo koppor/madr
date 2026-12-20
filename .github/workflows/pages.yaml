@@ -1,0 +1,96 @@
+name: Deploy homepage
+
+# Builds docs/ with Zensical and publishes it with mike as one version of https://adr.github.io/madr/:
+# develop is the version "develop" (the default), release/vN the version "N.x".
+# The highest release/vN also gets the alias "latest".
+# mike commits the result to the branch gh-pages, which GitHub Pages serves: never edit gh-pages by hand.
+# The same workflow is in develop and in each release/vN branch.
+on:
+  push:
+    branches:
+      - develop
+      - 'release/v*'
+    paths:
+      - 'docs/**'
+      - 'template/**'
+      - 'README.md'
+      - 'mkdocs.yml'
+      - 'requirements.txt'
+      - '.github/workflows/pages.yaml'
+      - '.github/scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # One deployment per branch. Deployments of different branches may run at the same time:
+  # each retries its push to gh-pages (see "Deploy version").
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          show-progress: ''
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - name: Determine version
+        id: version
+        run: |
+          branch="$GITHUB_REF_NAME"
+          case "$branch" in
+            develop)
+              echo "version=develop" >> "$GITHUB_OUTPUT"
+              echo "title=develop (unreleased)" >> "$GITHUB_OUTPUT"
+              ;;
+            release/v*)
+              major="${branch#release/v}"
+              highest=$(git ls-remote --heads origin 'release/v*' | sed 's|.*refs/heads/release/v||' | sort -n | tail -1)
+              # Title in the version selector: branch and its latest release, such as "3.x (3.0.0)".
+              tag=$(git describe --tags --abbrev=0 2>/dev/null || true)
+              title="$major.x${tag:+ ($tag)}"
+              echo "version=$major.x" >> "$GITHUB_OUTPUT"
+              echo "title=$title" >> "$GITHUB_OUTPUT"
+              if [ "$major" = "$highest" ]; then echo "aliases=latest" >> "$GITHUB_OUTPUT"; fi
+              ;;
+            *)
+              echo "::error::Only develop and release/vN are published, not $branch"
+              exit 1
+              ;;
+          esac
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Prepare docs
+        # Old release branches without docs/ assemble it here.
+        run: if [ -f .github/scripts/prepare-docs.sh ]; then bash .github/scripts/prepare-docs.sh; fi
+      - name: Deploy version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TITLE: ${{ steps.version.outputs.title }}
+          ALIASES: ${{ steps.version.outputs.aliases }}
+        run: |
+          # Another branch may have pushed to gh-pages in between: fetch and try again.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin +gh-pages:gh-pages || true
+            if mike deploy --push --update-aliases --alias-type copy --title "$TITLE" "$VERSION" $ALIASES; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          exit 1
+      - name: Default version and redirects of old URLs
+        if: github.ref_name == 'develop'
+        run: |
+          for attempt in 1 2 3 4 5; do
+            git fetch origin +gh-pages:gh-pages
+            if mike set-default --push --allow-empty develop && python .github/scripts/old-url-redirects.py; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          exit 1
