@@ -1,0 +1,14 @@
+# Configuration of https://github.com/UmbrellaDocs/linkspector
+dirs:
+  - .
+useGitIgnore: true
+ignorePatterns:
+  # placeholder link in the templates
+  - pattern: '0005-example\.md'
+  # sites that block automated requests
+  - pattern: '^https://medium\.com/'
+  - pattern: '^https://www\.npmjs\.com/package/'
+  - pattern: '^https://opensource\.stackexchange\.com/'
+  - pattern: '^https://opensource\.org/'
+  # local preview URL mentioned in README.md
+  - pattern: '^http://localhost'
