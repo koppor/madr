@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 15
----
 # Include "Consulted" and "Informed" of RACI
 
 ## Context and Problem Statement

@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 16
----
 # Outcome before Detailed Pros and Cons
 
 ## Context and Problem Statement

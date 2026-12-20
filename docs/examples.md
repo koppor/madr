@@ -1,6 +1,3 @@
----
-nav_order: 2
----
 # Examples
 
 MADR is a template allowing to craft short, medium-sized, and large decision records.

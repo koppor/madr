@@ -21,23 +21,21 @@ Longer explanation: Head to <https://adr.github.io/madr/#applying-madr-to-your-p
 * Issues can be reported at <https://github.com/adr/madr/issues>.
 * Suggestions can be contributed via pull requests. MADR offers pre-configured VS Code web environment at [Gitpod](https://gitpod.io/#https://github.com/adr/madr).
 * MADR uses [markdownlint](https://github.com/DavidAnson/markdownlint) as Linter for Markdown files. Use [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint) for checking for linting issues in VS Code.
-* `template/adr-template.md` is mirrored to `docs/decisions/adr-template`.
-  However, following YAML front matter is added to make it handled properly by the [Just the Docs Jekyll Template](https://just-the-docs.github.io/just-the-docs/). <!-- markdownlint-disable-next-line MD031 -->
+* `template/adr-template.md` is mirrored to `docs/decisions/adr-template.md`.
+  However, following YAML front matter is added to give the page its title in the navigation of the homepage. <!-- markdownlint-disable-next-line MD031 -->
   ```markdown
   ---
-  parent: Decisions
-  nav_order: 100
   title: ADR Template
   ---
   ```
 
 ### Branches
 
-| Branch       | Meaning                                                                                                                                      |
-|--------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| `gh-pages`   | Homepage showing the latest released version, rendered at <https://adr.github.io/madr>                                                       |
-| `develop`    | Latest developments, including homepage updates which should be published on a release. `gh-pages` should always be merged into this branch. |
-| `release/vY` | Branch for latest release Y.x version of MADR. Introduced to fix [#92](https://github.com/adr/madr/issues/92)                                |
+| Branch       | Meaning                                                                                                                                     |
+|--------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| `develop`    | Latest developments. Published as version "develop", the default version of the homepage.                                                   |
+| `release/vY` | Branch for latest release Y.x version of MADR. Introduced to fix [#92](https://github.com/adr/madr/issues/92). Published as version "Y.x".  |
+| `gh-pages`   | Generated homepage with all versions, written by [mike](https://github.com/squidfunk/mike) from the GitHub workflow. Never edit it by hand. |
 
 The branch name conventions follow the [git flow model](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow).
 
@@ -56,36 +54,35 @@ To cite MADR in your scientific work, use following citation:
 }
 ```
 
-## How to start Jekyll locally
+## How to render the homepage locally
 
-For rendering the `docs` directory, Jekyll is needed.
-
-For local development, follow the [Jekyll installation instructions](https://jekyllrb.com/docs/installation/).
-Installing the latest version of ruby followed by `gem install bundler` should be enough.
-
-Afterwards, run
+The homepage in `docs/` is built with [Zensical](https://zensical.org/), which reads [`mkdocs.yml`](mkdocs.yml).
+The navigation is in `mkdocs.yml`: a new decision record has to be added there.
 
 ```terminal
-bundle install
-jekyll serve --livereload
+pip install -r requirements.txt
+zensical serve
 ```
 
-and go to <http://localhost:4000/madr/> in your browser.
+and go to <http://localhost:8000/madr/> in your browser.
 
-On Windows, using a dockerized environment is recommended:
+`zensical build --strict` builds the site to `site/` as Netlify ([`netlify.toml`](netlify.toml)) does.
 
-```terminal
-docker run -p 4000:4000 --rm -v "C:\git-repositories\adr.github.io\madr\docs":/site bretfisher/jekyll-serve
-```
+## Publishing the homepage
 
-In case you get errors regarding `Gemfile.lock`, just delete `Gemfile.lock` and rerun.
+The [GitHub workflow](.github/workflows/pages.yaml) runs on each push to `develop` or `release/vY`.
+It builds `docs/` and publishes it with [mike](https://github.com/squidfunk/mike) as one version:
+`develop` as version "develop" (the default), `release/vY` as version "Y.x".
+The highest `release/vY` also gets the alias "latest".
+The version selector in the header switches between the versions.
+mike commits the generated pages to `gh-pages`, which GitHub Pages serves ("Deploy from a branch").
+The workflow also writes redirects from the URLs of the former Jekyll homepage (such as `tooling.html`) to "latest".
 
-## Updating just-the-docs
+## Updating Zensical and mike
 
-* Adapt `docs/Gemfile` to use newer just-the-docs version. Thereby check <https://github.com/just-the-docs/just-the-docs-template/blob/main/Gemfile> for versions.
-* Delete `docs/Gemfile.lock`. Start `bundle install`.
-* Check <https://github.com/just-the-docs/just-the-docs/blob/main/CHANGELOG.md>.
-* Check <https://just-the-docs.com/migration/>.
+* Adapt the versions in `requirements.txt`.
+* Check the releases of <https://github.com/zensical/zensical> and <https://github.com/squidfunk/mike>.
+  The mike fork is a temporary solution until Zensical supports versioning natively.
 
 ## Releasing a new version
 
@@ -103,7 +100,7 @@ In case you get errors regarding `Gemfile.lock`, just delete `Gemfile.lock` and 
 9. Commit.
 10. Update `package.json` and publish to [npmjs](https://www.npmjs.com/package/madr) using [release-it](https://www.npmjs.com/package/release-it) (do not create a release on GitHub). This also does a commit.
 11. Create GitHub release using [github-release-from-changelog](https://www.npmjs.com/package/github-release-from-changelog).
-12. Merge `develop` into `gh-pages`
+12. Merge `develop` into `release/vY` (or create `release/vY` for a new major version). The workflow publishes the version.
 
 ## License
 

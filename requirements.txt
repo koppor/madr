@@ -1,0 +1,3 @@
+zensical==0.1.7
+# mike for Zensical: not on PyPI, see https://github.com/squidfunk/mike
+mike @ https://github.com/squidfunk/mike/releases/download/2.2.0%2Bzensical-0.1.2/mike-2.2.0%2Bzensical.0.1.2-py3-none-any.whl

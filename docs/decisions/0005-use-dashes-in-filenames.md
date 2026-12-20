@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 5
----
 # Use Dashes in Filenames
 
 ## Context and Problem Statement

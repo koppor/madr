@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 6
----
 # Use Names as Identifier
 
 ## Context and Problem Statement

@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 10
----
 # Support Categories
 
 ## Context and Problem Statement

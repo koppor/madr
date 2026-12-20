@@ -1,7 +1,3 @@
----
-parent: Decisions
-nav_order: 7
----
 # Do Not Emphasize Line Headings
 
 ## Context and Problem Statement
