@@ -1,0 +1,1526 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Markdown Architectural Decision Records">
+      
+      
+      
+        <link rel="canonical" href="https://adr.github.io/madr/2.x/">
+      
+      
+      
+      
+      
+        <link rel="next" href="./CHANGELOG/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Markdown Architectural Decision Records - MADR</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="./stylesheets/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="" title="MADR" class="md-header__button md-logo" aria-label="MADR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MADR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Markdown Architectural Decision Records
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/adr/madr" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="" title="MADR" class="md-nav__button md-logo" aria-label="MADR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    MADR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/adr/madr" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown Architectural Decision Records
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown Architectural Decision Records
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#news" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        News
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Table of Contents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Template
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-it-to-your-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Apply it to your project
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Apply it to your project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Initialization
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-new-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a new ADR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#development" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Development
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#license" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        License
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./docs/adr/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adr
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Adr
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0000-use-markdown-architectural-decision-records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use Markdown Architectural Decision Records
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0001-use-CC0-as-license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use CC0 as license
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0002-do-not-use-numbers-in-headings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Do not use numbers in headings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0003-include-in-adr-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inlucde in adr-tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0004-write-own-toc-tool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Write own TOC tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0005-use-dashes-in-filenames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use dashes in filenames
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0006-use-names-as-identifier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use names as identifier
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0007-do-not-emphasize-line-headings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Do not emphasize line headings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0008-add-status-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Add status field
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0009-support-links-between-adrs-inside-an-adrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Support links between ADRs inside an ADRs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0010-support-categories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Support categories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/0011-use-asterisk-as-list-marker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use asterisk as list marker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./docs/adr/template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  [short title of solved problem and solution]
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./template/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Template
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Template
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./template/0000-use-markdown-architectural-decision-records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use Markdown Architectural Decision Records
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./template/template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  [short title of solved problem and solution]
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#news" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        News
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Table of Contents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Template
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-it-to-your-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Apply it to your project
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Apply it to your project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Initialization
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-new-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a new ADR
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#development" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Development
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#license" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        License
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="markdown-architectural-decision-records">Markdown Architectural Decision Records <a href="https://adr.github.io"><img alt="part of ADR" src="https://img.shields.io/badge/part_of-ADR-blue.svg" /></a><a class="headerlink" href="#markdown-architectural-decision-records" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>"Markdown Architectural Decision Records" (MADR) <code>[ˈmæɾɚ]</code> – architectural decisions that <a href="https://en.wiktionary.org/wiki/matter#Pronunciation">matter <code>[ˈmæɾɚ]</code></a>.</p>
+</blockquote>
+<h2 id="news">News<a class="headerlink" href="#news" title="Permanent link">&para;</a></h2>
+<ul>
+<li>2018-04-13: Mentioned in <a href="https://github.com/vanto">@vanto</a>'s presentation about ADRs: <a href="https://speakerdeck.com/vanto/a-brief-introduction-to-architectural-decision-records">https://speakerdeck.com/vanto/a-brief-introduction-to-architectural-decision-records</a>.</li>
+<li>2018-04-03: Scientific publication: <a href="http://ceur-ws.org/Vol-2072/paper9.pdf">Markdown Architectural Decision Records: Format and Tool Support</a>.</li>
+</ul>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>An <a href="https://en.wikipedia.org/wiki/Architectural_decision">Architectural Decision (AD)</a> is a software design choice that addresses a functional or non-functional requirement that is architecturally significant. 
+This might, for instance, be a technology choice (e.g., Java vs. JavaScript), a choice of the IDE (e.g., IntelliJ vs. Eclipse IDE), a choice between a library (e.g., <a href="https://www.slf4j.org/">SLF4J</a> vs <a href="https://docs.oracle.com/javase/8/docs/api/java/util/logging/package-summary.html">java.util.logging</a>), or a decision on features (e.g., infinite undo vs. limited undo).
+Do not take the term "architecture" too seriously or interpret it too strongly.
+As the examples illustrate, any decisions that might have an impact on the architecture somehow are architectural decisions.</p>
+<p>It should be as easy as possible to
+a) write down the decisions and
+b) to version the decisions.</p>
+<p>This repository offers a solution to record architectural decisions.
+It provides files to document Architectural Decisions using <strong>M</strong>arkdown and <strong>A</strong>rchitectural <strong>D</strong>ecision <strong>R</strong>ecords.</p>
+<p>The decisions are placed in the folder <code>docs/adr</code> to
+1) Enable <a href="https://pages.github.com/">GitHub pages</a> to render it using the web.
+   See <a href="https://help.github.com/articles/configuring-a-publishing-source-for-github-pages/">https://help.github.com/articles/configuring-a-publishing-source-for-github-pages/</a> for more information.
+2) Separate the architectural decisions from other documentation.</p>
+<p>The filenames are following the pattern <code>NNNN-title-with-dashes.md</code> (<a href="docs/adr/0005-use-dashes-in-filenames/">ADR-0005</a>), where</p>
+<ul>
+<li><code>NNNN</code> is a consecutive number and we assume that there won't be more than 9,999 ADRs in one repository.</li>
+<li>the title is stored using dashes and lowercase, because <a href="https://github.com/npryce/adr-tools">adr-tools</a> also does that.</li>
+<li>the suffix is <code>.md</code>, because it is a <a href="https://github.github.com/gfm/">Markdown</a> file.</li>
+</ul>
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<!-- toc -->
+
+<ul>
+<li><a href="#the-template">The Template</a></li>
+<li><a href="#example">Example</a></li>
+<li><a href="#apply-it-to-your-project">Apply It To Your Project</a></li>
+<li><a href="#development">Development</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+<!-- tocstop -->
+
+<h2 id="the-template">The Template<a class="headerlink" href="#the-template" title="Permanent link">&para;</a></h2>
+<p>The template reads as follows:</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># [short title of solved problem and solution]</span>
+
+<span class="k">*</span><span class="w"> </span>Status: [<span class="nt">proposed | rejected | accepted | deprecated | … | superseded by [ADR-0005</span>](<span class="na">0005-example.md</span>)] &lt;!-- optional --&gt;
+<span class="k">*</span><span class="w"> </span>Deciders: [list everyone involved in the decision] &lt;!-- optional --&gt;
+<span class="k">*</span><span class="w"> </span>Date: [YYYY-MM-DD when the decision was last updated] &lt;!-- optional --&gt;
+
+Technical Story: [description | ticket/issue URL] &lt;!-- optional --&gt;
+
+<span class="gu">## Context and Problem Statement</span>
+
+[Describe the context and problem statement, e.g., in free form using two to three sentences. You may want to articulate the problem in form of a question.]
+
+<span class="gu">## Decision Drivers &lt;!-- optional --&gt;</span>
+
+<span class="k">*</span><span class="w"> </span>[driver 1, e.g., a force, facing concern, …]
+<span class="k">*</span><span class="w"> </span>[driver 2, e.g., a force, facing concern, …]
+<span class="k">*</span><span class="w"> </span>… &lt;!-- numbers of drivers can vary --&gt;
+
+<span class="gu">## Considered Options</span>
+
+<span class="k">*</span><span class="w"> </span>[option 1]
+<span class="k">*</span><span class="w"> </span>[option 2]
+<span class="k">*</span><span class="w"> </span>[option 3]
+<span class="k">*</span><span class="w"> </span>… &lt;!-- numbers of options can vary --&gt;
+
+<span class="gu">## Decision Outcome</span>
+
+Chosen option: "[option 1]", because [justification. e.g., only option, which meets k.o. criterion decision driver | which resolves force force | … | comes out best (see below)].
+
+<span class="gu">### Positive Consequences &lt;!-- optional --&gt;</span>
+
+<span class="k">*</span><span class="w"> </span>[e.g., improvement of quality attribute satisfaction, follow-up decisions required, …]
+<span class="k">*</span><span class="w"> </span>…
+
+<span class="gu">### Negative Consequences &lt;!-- optional --&gt;</span>
+
+<span class="k">*</span><span class="w"> </span>[e.g., compromising quality attribute, follow-up decisions required, …]
+<span class="k">*</span><span class="w"> </span>…
+
+<span class="gu">## Pros and Cons of the Options &lt;!-- optional --&gt;</span>
+
+<span class="gu">### [option 1]</span>
+
+[example | description | pointer to more information | …] &lt;!-- optional --&gt;
+
+<span class="k">*</span><span class="w"> </span>Good, because [argument a]
+<span class="k">*</span><span class="w"> </span>Good, because [argument b]
+<span class="k">*</span><span class="w"> </span>Bad, because [argument c]
+<span class="k">*</span><span class="w"> </span>… &lt;!-- numbers of pros and cons can vary --&gt;
+
+<span class="gu">### [option 2]</span>
+
+[example | description | pointer to more information | …] &lt;!-- optional --&gt;
+
+<span class="k">*</span><span class="w"> </span>Good, because [argument a]
+<span class="k">*</span><span class="w"> </span>Good, because [argument b]
+<span class="k">*</span><span class="w"> </span>Bad, because [argument c]
+<span class="k">*</span><span class="w"> </span>… &lt;!-- numbers of pros and cons can vary --&gt;
+
+<span class="gu">### [option 3]</span>
+
+[example | description | pointer to more information | …] &lt;!-- optional --&gt;
+
+<span class="k">*</span><span class="w"> </span>Good, because [argument a]
+<span class="k">*</span><span class="w"> </span>Good, because [argument b]
+<span class="k">*</span><span class="w"> </span>Bad, because [argument c]
+<span class="k">*</span><span class="w"> </span>… &lt;!-- numbers of pros and cons can vary --&gt;
+
+<span class="gu">## Links &lt;!-- optional --&gt;</span>
+
+<span class="k">*</span><span class="w"> </span>[Link type] [Link to ADR] &lt;!-- example: Refined by [<span class="nt">ADR-0005</span>](<span class="na">0005-example.md</span>) --&gt;
+<span class="k">*</span><span class="w"> </span>… &lt;!-- numbers of links can vary --&gt;
+</code></pre></div>
+<p>The template is available at <a href="https://github.com/adr/madr/blob/master/template/template.md">template/template.md</a>.</p>
+<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="gh"># Use Markdown Architectural Decision Records</span>
+
+<span class="gu">## Context and Problem Statement</span>
+
+We want to record architectural decisions made in this project.
+Which format and structure should these records follow?
+
+<span class="gu">## Considered Options</span>
+
+<span class="k">*</span><span class="w"> </span>[<span class="nt">MADR</span>](<span class="na">https://adr.github.io/madr/</span>) 2.1.0 - The Markdown Architectural Decision Records
+<span class="k">*</span><span class="w"> </span>[<span class="nt">Michael Nygard's template</span>](<span class="na">http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-decisions</span>) - The first incarnation of the term "ADR"
+<span class="k">*</span><span class="w"> </span>[<span class="nt">Sustainable Architectural Decisions</span>](<span class="na">https://www.infoq.com/articles/sustainable-architectural-design-decisions</span>) - The Y-Statements
+<span class="k">*</span><span class="w"> </span>Other templates listed at &lt;https://github.com/joelparkerhenderson/architecture_decision_record&gt;
+<span class="k">*</span><span class="w"> </span>Formless - No conventions for file format and structure
+
+<span class="gu">## Decision Outcome</span>
+
+Chosen option: "MADR 2.1.0", because
+
+<span class="k">*</span><span class="w"> </span>Implicit assumptions should be made explicit.
+  Design documentation is important to enable people understanding the decisions later on.
+  See also [<span class="nt">A rational design process: How and why to fake it</span>](<span class="na">https://doi.org/10.1109/TSE.1986.6312940</span>).
+<span class="k">*</span><span class="w"> </span>The MADR format is lean and fits our development style.
+<span class="k">*</span><span class="w"> </span>The MADR structure is comprehensible and facilitates usage &amp; maintenance.
+<span class="k">*</span><span class="w"> </span>The MADR project is vivid.
+<span class="k">*</span><span class="w"> </span>Version 2.1.0 is the latest one available when starting to document ADRs.
+</code></pre></div>
+<p>The example is rendered at <a href="template/0000-use-markdown-architectural-decision-records/">template/0000-use-markdown-architectural-decision-records.md</a></p>
+<p>For the MADR project itself, all ADRs exist at <a href="docs/adr/">docs/adr/</a>.</p>
+<h2 id="apply-it-to-your-project">Apply it to your project<a class="headerlink" href="#apply-it-to-your-project" title="Permanent link">&para;</a></h2>
+<h3 id="initialization">Initialization<a class="headerlink" href="#initialization" title="Permanent link">&para;</a></h3>
+<p>Create folder <code>docs/adr</code> in your project.
+Copy all files in <code>template</code> from the MADR project to the folder <code>docs/adr</code> in your project.</p>
+<p>For instance, using <code>npm</code>, this can be done using the following command:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>madr<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>docs/adr<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cp<span class="w"> </span>node_modules/madr/template/*<span class="w"> </span>docs/adr/
+</code></pre></div>
+<h3 id="create-a-new-adr">Create a new ADR<a class="headerlink" href="#create-a-new-adr" title="Permanent link">&para;</a></h3>
+<p>Manual approach:</p>
+<ol>
+<li>Copy <code>template.md</code> to <code>NNNN-title-with-dashes.md</code>, where <code>NNNN</code> indicates the next number in sequence.</li>
+<li>Edit <code>NNNN-title-with-dashes.md</code>.</li>
+<li>Update <code>index.md</code>, e.g., by executing <code>adr-log -d .</code>
+   You can get <a href="https://github.com/adr/adr-log">adr-log</a> by executing <code>npm install -g adr-log</code>.</li>
+</ol>
+<p>Note you can also use <a href="https://github.com/joelparkerhenderson/architecture_decision_record#adr-file-name-conventions">other patterns for the directory format</a>, but then the tools cannot be applied.</p>
+<p>Automatic approach:</p>
+<p>Use <a href="https://github.com/adr/adr-tools/tree/patch-1">our fork</a> of <a href="https://github.com/npryce/adr-tools">adr-tools</a>.
+See <a href="https://github.com/npryce/adr-tools/pull/43">https://github.com/npryce/adr-tools/pull/43</a> for the current status of integration.</p>
+<h3 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h3>
+<ul>
+<li>MADR follows <a href="https://semver.org/">Semantic Versioning 2.0.0</a> and documents changes in a <code>CHANGELOG.md</code> following <a href="http://keepachangelog.com/en/1.0.0/">keep a changelog 1.0.0</a>.</li>
+<li>Issues can be reported at <a href="https://github.com/adr/madr/issues">https://github.com/adr/madr/issues</a>.</li>
+<li>Use the <a href="http://www.cirosantilli.com/markdown-style-guide/">Markdown Style Guide</a> space-sentence:1, wrap:sentence, header:atx, list-marker:asterisk, list-space:1, code:fenced</li>
+</ul>
+<p><strong>Releasing a new version:</strong></p>
+<ol>
+<li>Update <code>CHANGELOG.md</code>.</li>
+<li>Update <code>README.md</code> with the new template and the example.</li>
+<li>Adapt the version reference in <code>template/0000-use-markdown-architectural-decision-records.md</code>.</li>
+<li>Copy <code>template/0000-use-markdown-architectural-decision-records.md</code> to <code>docs/adr/0000-use-markdown-architectural-decision-records.md</code>.</li>
+<li>Update <code>package.json</code>, publish to <a href="https://www.npmjs.com/package/madr">npmjs</a>, create GitHub release.<br />
+   Use <a href="https://www.npmjs.com/package/release-it">release-it</a> (do not create a release on GitHub) and <a href="https://www.npmjs.com/package/github-release-from-changelog">github-release-from-changelog</a>.</li>
+</ol>
+<h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
+<p>License: <a href="https://creativecommons.org/share-your-work/public-domain/cc0">CC0</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://adr.github.io/" target="_blank" rel="noopener" title="ADR GitHub Organization" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.indexes","navigation.top","search.highlight","toc.follow"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="./javascripts/header-home-link.js"></script>
+      
+    
+  </body>
+</html>
